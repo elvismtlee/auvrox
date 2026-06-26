@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUVROX 奧弗洛斯｜台灣製造，實用生活好物</title>
+  <meta name="description" content="AUVROX 奧弗洛斯 — 全品項 MIT 台灣製造，專注實用生活用品與居家好物。吸水止滑地墊、療癒杯墊，讓生活更有質感。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF8F4;
+      --warm-white: #FFFFFF;
+      --sage: #7D9B76;
+      --sage-light: #A8C3A1;
+      --sage-dark: #5A7A54;
+      --terracotta: #C4714A;
+      --terracotta-light: #E8956D;
+      --charcoal: #2C2C2C;
+      --gray: #6B6B6B;
+      --gray-light: #E8E6E1;
+      --gold: #C9A96E;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250,248,244,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gray-light);
+      padding: 16px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 1.4rem;
+      letter-spacing: 3px; color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--sage); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--gray); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--sage-dark); }
+    .nav-cta {
+      background: var(--sage); color: white;
+      padding: 10px 22px; border-radius: 24px;
+      text-decoration: none; font-size: 0.85rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--sage-dark); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #F0F4EE 0%, #FAF8F4 50%, #F5EFE8 100%);
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(125,155,118,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(196,113,74,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner { max-width: 760px; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: white; border: 1px solid var(--sage-light);
+      color: var(--sage-dark); padding: 6px 18px; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 1px;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before { content: '🇹🇼'; }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700; letter-spacing: 6px;
+      color: var(--charcoal); margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      font-size: 1.15rem; color: var(--gray); margin-bottom: 16px;
+      font-weight: 300; letter-spacing: 2px;
+    }
+    .hero-tagline {
+      font-size: 1.1rem; color: var(--charcoal);
+      margin-bottom: 48px; line-height: 1.9;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--sage); color: white;
+      padding: 16px 36px; border-radius: 32px;
+      text-decoration: none; font-size: 1rem; font-weight: 600;
+      transition: all 0.25s; box-shadow: 0 4px 16px rgba(125,155,118,0.3);
+    }
+    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(125,155,118,0.4); }
+    .btn-secondary {
+      background: transparent; color: var(--charcoal);
+      padding: 16px 36px; border-radius: 32px;
+      text-decoration: none; font-size: 1rem; font-weight: 500;
+      border: 2px solid var(--gray-light); transition: all 0.25s;
+    }
+    .btn-secondary:hover { border-color: var(--sage); color: var(--sage-dark); }
+
+    /* SECTION */
+    section { padding: 96px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+      color: var(--sage); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700; color: var(--charcoal); margin-bottom: 20px;
+    }
+    .section-desc { font-size: 1.05rem; color: var(--gray); max-width: 560px; line-height: 1.9; }
+
+    /* BRAND VALUES */
+    .values { background: white; }
+    .values-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px; margin-top: 56px;
+    }
+    .value-card {
+      text-align: center; padding: 40px 28px;
+      background: var(--cream); border-radius: 20px;
+      transition: transform 0.25s;
+    }
+    .value-card:hover { transform: translateY(-4px); }
+    .value-icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .value-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--charcoal); }
+    .value-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+
+    /* PRODUCTS */
+    .products { background: var(--cream); }
+    .products-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 24px; margin-bottom: 56px;
+    }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .product-card {
+      background: white; border-radius: 20px; overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+    .product-img {
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .product-img.mat { background: linear-gradient(135deg, #E8F0E6, #D4E6CF); }
+    .product-img.coaster { background: linear-gradient(135deg, #F5EDE0, #EEDCC8); }
+    .product-body { padding: 24px 28px 28px; }
+    .product-tag {
+      display: inline-block;
+      background: var(--sage-light); color: var(--sage-dark);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1px;
+      padding: 4px 12px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .product-tag.new { background: #FFE8D6; color: var(--terracotta); }
+    .product-body h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+    .product-body p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; margin-bottom: 16px; }
+    .product-designs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .design-tag {
+      font-size: 0.78rem; color: var(--charcoal);
+      background: var(--cream); border: 1px solid var(--gray-light);
+      padding: 3px 10px; border-radius: 10px;
+    }
+    .product-features { list-style: none; margin-bottom: 20px; }
+    .product-features li {
+      font-size: 0.88rem; color: var(--gray); padding: 4px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .product-features li::before { content: '✓'; color: var(--sage); font-weight: 700; }
+    .product-link {
+      display: block; text-align: center;
+      background: var(--sage); color: white;
+      padding: 12px; border-radius: 12px;
+      text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .product-link:hover { background: var(--sage-dark); }
+
+    /* ABOUT */
+    .about { background: white; }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .about-visual {
+      background: linear-gradient(135deg, #E8F0E6 0%, #F5EFE8 100%);
+      border-radius: 28px; padding: 60px;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 24px; text-align: center;
+    }
+    .about-visual .brand-mark {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem; font-weight: 700; letter-spacing: 6px; color: var(--sage-dark);
+    }
+    .about-visual .mit-badge {
+      background: var(--sage-dark); color: white;
+      padding: 10px 28px; border-radius: 24px;
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+    }
+    .about-visual p { font-size: 0.95rem; color: var(--gray); line-height: 1.9; }
+    .about-content .section-desc { max-width: none; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 24px; margin-top: 40px;
+    }
+    .stat { padding: 24px; background: var(--cream); border-radius: 16px; }
+    .stat-num { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 700; color: var(--sage-dark); }
+    .stat-label { font-size: 0.85rem; color: var(--gray); margin-top: 4px; }
+
+    /* SOCIAL */
+    .social-section { background: var(--cream); text-align: center; }
+    .social-posts {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 48px; text-align: left;
+    }
+    .social-post {
+      background: white; border-radius: 20px; padding: 28px;
+      border: 1px solid var(--gray-light);
+      transition: box-shadow 0.25s;
+    }
+    .social-post:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+    .post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .post-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage-light), var(--terracotta-light));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: white; font-size: 1rem;
+    }
+    .post-handle { font-size: 0.85rem; font-weight: 600; color: var(--charcoal); }
+    .post-time { font-size: 0.75rem; color: var(--gray); }
+    .post-text { font-size: 0.88rem; color: var(--charcoal); line-height: 1.8; margin-bottom: 16px; }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .post-tag-item { font-size: 0.75rem; color: var(--sage-dark); }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, var(--sage-dark) 0%, #4A6B44 100%);
+      text-align: center; color: white; padding: 96px 24px;
+    }
+    .cta-section .section-label { color: var(--sage-light); }
+    .cta-section .section-title { color: white; max-width: 600px; margin: 0 auto 20px; }
+    .cta-section p { color: rgba(255,255,255,0.8); margin-bottom: 40px; font-size: 1.05rem; }
+    .cta-btn {
+      display: inline-block;
+      background: white; color: var(--sage-dark);
+      padding: 18px 48px; border-radius: 32px;
+      text-decoration: none; font-size: 1.05rem; font-weight: 700;
+      transition: all 0.25s; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal); color: rgba(255,255,255,0.7);
+      padding: 48px 24px; text-align: center;
+    }
+    .footer-inner { max-width: 800px; margin: 0 auto; }
+    .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.5rem; font-weight: 700; letter-spacing: 4px;
+      color: white; margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--sage-light); }
+    .footer-tagline { font-size: 0.85rem; margin-bottom: 28px; }
+    .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--sage-light); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+      section { padding: 72px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AUVROX<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">產品</a></li>
+    <li><a href="#about">關於我們</a></li>
+    <li><a href="#social">最新動態</a></li>
+  </ul>
+  <a href="https://myship.7-11.com.tw/general/detail/GM2606241625933" target="_blank" class="nav-cta">前往賣場</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">全品項 MIT 台灣製造</div>
+    <h1>AUVROX</h1>
+    <p class="hero-subtitle">奧弗洛斯</p>
+    <p class="hero-tagline">
+      專注實用生活用品與居家好物<br />
+      讓每一個生活細節，都有品質的溫度
+    </p>
+    <div class="hero-btns">
+      <a href="https://myship.7-11.com.tw/general/detail/GM2606241625933" target="_blank" class="btn-primary">🛒 前往 7-11 賣貨便賣場</a>
+      <a href="#products" class="btn-secondary">探索產品</a>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values" id="about-values">
+  <div class="section-inner">
+    <p class="section-label">品牌理念</p>
+    <h2 class="section-title">為什麼選擇 AUVROX？</h2>
+    <p class="section-desc">我們相信，日常使用的小物，也值得認真對待。每一件產品都在台灣製造，兼顧實用性與美感設計。</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🇹🇼</div>
+        <h3>MIT 台灣製造</h3>
+        <p>全品項在台灣生產，品質把關嚴格，支持在地製造業。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">✅</div>
+        <h3>實用優先</h3>
+        <p>每款產品都經過實際使用情境設計，解決真實生活需求。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🎨</div>
+        <h3>兼顧美感</h3>
+        <p>療癒的圖案設計，為生活空間增添溫度與個人風格。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔍</div>
+        <h3>透明公開</h3>
+        <p>止滑測試影片、使用情境完整呈現，效果直接看得見。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-inner">
+    <div class="products-header">
+      <div>
+        <p class="section-label">熱銷商品</p>
+        <h2 class="section-title">精選居家好物</h2>
+      </div>
+      <a href="https://myship.7-11.com.tw/general/detail/GM2606241625933" target="_blank" class="btn-secondary">查看全部商品 →</a>
+    </div>
+    <div class="products-grid">
+
+      <!-- 吸水止滑地墊 -->
+      <div class="product-card">
+        <div class="product-img mat">🛁</div>
+        <div class="product-body">
+          <span class="product-tag">熱銷</span>
+          <h3>吸水止滑地墊</h3>
+          <p>洗完澡走出浴室、從陽台晾完衣服進門，一塊吸水又止滑的地墊，讓落腳更穩、更安心。</p>
+          <div class="product-designs">
+            <span class="design-tag">🐰 中秋兔兔款</span>
+            <span class="design-tag">🐑 露營烤肉款</span>
+            <span class="design-tag">🌟 星空房間款</span>
+            <span class="design-tag">🦕 恐龍款</span>
+            <span class="design-tag">🌿 清新葉子款</span>
+          </div>
+          <ul class="product-features">
+            <li>快速吸收腳底殘留水分</li>
+            <li>背面止滑設計，降低地墊滑動</li>
+            <li>柔軟踩感，提升居家舒適度</li>
+            <li>適合浴室、廚房、玄關、兒童房</li>
+          </ul>
+          <a href="https://myship.7-11.com.tw/general/detail/GM2606241625933" target="_blank" class="product-link">立即選購</a>
+        </div>
+      </div>
+
+      <!-- 療癒杯墊 -->
+      <div class="product-card">
+        <div class="product-img coaster">☕</div>
+        <div class="product-body">
+          <span class="product-tag new">新品</span>
+          <h3>療癒風格杯墊</h3>
+          <p>桌上的小風景。一個喜歡的小物，就能讓平凡的日常多一點好心情。</p>
+          <div class="product-designs">
+            <span class="design-tag">🐻 可愛動物款</span>
+            <span class="design-tag">🎆 夜空煙火款</span>
+            <span class="design-tag">🌕 中秋限定款</span>
+          </div>
+          <ul class="product-features">
+            <li>療癒系設計，百搭又實用</li>
+            <li>現貨 3 款，預售 2 款中秋限定</li>
+            <li>自用收藏或節日禮物皆宜</li>
+            <li>適合辦公桌、書桌、咖啡角落</li>
+          </ul>
+          <a href="https://myship.7-11.com.tw/general/detail/GM2606241625933" target="_blank" class="product-link">立即選購</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="brand-mark">AUVROX</div>
+        <div class="mit-badge">🇹🇼 全品項台灣製造</div>
+        <p>從生產到設計，我們堅持在台灣完成每一個環節。這不只是產地標示，而是對品質的承諾，也是對在地製造的支持。</p>
+      </div>
+      <div class="about-content">
+        <p class="section-label">關於我們</p>
+        <h2 class="section-title">奧弗洛斯 AUVROX</h2>
+        <p class="section-desc">
+          AUVROX 奧弗洛斯是一個專注於實用生活用品的台灣品牌。我們相信，日常生活中的每一個細節都值得用心——從浴室門口的一塊地墊，到桌上的一片杯墊，都能成為提升生活品質的小確幸。
+          <br /><br />
+          我們的產品全程在台灣製造，並以真實使用情境為設計出發點，將實用性與美感融合，讓你的居家空間既安全又有溫度。
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">MIT 台灣製造</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">地墊設計款式</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">杯墊現貨款式</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">🛡️</div>
+            <div class="stat-label">止滑測試影片公開</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="social-section" id="social">
+  <div class="section-inner">
+    <p class="section-label">最新動態</p>
+    <h2 class="section-title">來自 Threads 的分享</h2>
+    <p class="section-desc" style="margin: 0 auto;">追蹤我們的 Threads 帳號，掌握最新產品資訊與生活靈感。</p>
+    <div class="social-posts">
+
+      <div class="social-post">
+        <div class="post-header">
+          <div class="post-avatar">A</div>
+          <div>
+            <div class="post-handle">@auvrox_mat</div>
+            <div class="post-time">14 小時前</div>
+          </div>
+        </div>
+        <div class="post-text">
+          🌙✨ 腳邊的小溫柔，正式上架。<br /><br />
+          洗完澡走出浴室、從陽台晾完衣服進門，放上一塊吸水又止滑的地墊，先帶走腳底殘留水分，也讓落腳更穩、更安心。<br /><br />
+          🎥 止滑測試影片已上架，實際效果直接看得見！
+        </div>
+        <div class="post-tags">
+          <span class="post-tag-item">#吸水地墊</span>
+          <span class="post-tag-item">#止滑地墊</span>
+          <span class="post-tag-item">#台灣製造</span>
+          <span class="post-tag-item">#居家安全</span>
+        </div>
+      </div>
+
+      <div class="social-post">
+        <div class="post-header">
+          <div class="post-avatar">A</div>
+          <div>
+            <div class="post-handle">@auvrox_mat</div>
+            <div class="post-time">1 天前</div>
+          </div>
+        </div>
+        <div class="post-text">
+          ☕✨ 桌上的小風景，上架了。<br /><br />
+          一直覺得，一個喜歡的小物，就能讓平凡的日常多一點好心情。不管放在辦公桌、書桌，還是咖啡杯旁，都能為每天增添一點溫暖與質感。<br /><br />
+          目前共有 3 款現貨，另外 2 款中秋限定杯墊開放預售 🌕
+        </div>
+        <div class="post-tags">
+          <span class="post-tag-item">#杯墊</span>
+          <span class="post-tag-item">#療癒小物</span>
+          <span class="post-tag-item">#質感生活</span>
+          <span class="post-tag-item">#中秋禮物</span>
+        </div>
+      </div>
+
+      <div class="social-post" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:16px; padding:40px 28px;">
+        <div style="font-size:2.5rem;">📱</div>
+        <p style="font-size:0.95rem; color:var(--charcoal); font-weight:600;">追蹤我們的 Threads</p>
+        <p style="font-size:0.85rem; color:var(--gray);">第一手掌握新品上架、限定優惠與生活靈感。</p>
+        <a href="https://www.threads.com/@auvrox_mat" target="_blank"
+           style="background:var(--charcoal);color:white;padding:12px 28px;border-radius:20px;text-decoration:none;font-size:0.88rem;font-weight:600;">
+          @auvrox_mat →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="section-inner">
+    <p class="section-label">立即選購</p>
+    <h2 class="section-title">讓生活細節更有品質</h2>
+    <p>AUVROX 的每一件商品，都在 7-11 賣貨便上架，安全付款，方便取貨。</p>
+    <a href="https://myship.7-11.com.tw/general/detail/GM2606241625933" target="_blank" class="cta-btn">🛒 前往 7-11 賣貨便賣場</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">AUVROX<span>.</span></div>
+    <p class="footer-tagline">奧弗洛斯｜全品項 MIT 台灣製造，實用生活好物</p>
+    <div class="footer-links">
+      <a href="https://www.threads.com/@auvrox_mat" target="_blank">Threads @auvrox_mat</a>
+      <a href="https://myship.7-11.com.tw/general/detail/GM2606241625933" target="_blank">7-11 賣貨便賣場</a>
+      <a href="#products">產品介紹</a>
+      <a href="#about">關於品牌</a>
+    </div>
+    <p class="footer-copy">© 2026 AUVROX 奧弗洛斯. All rights reserved. | MIT 台灣製造</p>
+  </div>
+</footer>
+
+</body>
+</html>
